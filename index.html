@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --deep:#0a2463;
+  --mid:#1e5f99;
+  --light:#3a9bd5;
+  --sky:#d0eaf8;
+  --white:#ffffff;
+  --dark:#0d1b2a;
+  --muted:#4a6080;
+  --border:rgba(10,36,99,0.1);
+}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--white);}
+
+/* NAV */
+nav{
+  background:var(--deep);padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;position:sticky;top:0;z-index:100;
+  border-bottom:2px solid rgba(58,155,213,0.3);
+}
+.logo-nav{display:flex;align-items:center;gap:12px;}
+.logo-circle{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--deep);border:2px solid var(--light);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:15px;font-weight:700;
+  color:white;letter-spacing:-1px;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(58,155,213,0.2);
+}
+.logo-circle span{color:var(--light);}
+.logo-words{}
+.logo-words .brand{color:white;font-size:1.15rem;font-weight:700;font-family:'Playfair Display',serif;line-height:1;}
+.logo-words .tagline-nav{color:rgba(255,255,255,0.5);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;}
+nav ul{list-style:none;display:flex;gap:1.8rem;}
+nav ul li a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;}
+nav ul li a:hover{color:white;}
+.nav-cta{
+  background:var(--light);color:white;border:none;
+  padding:9px 18px;border-radius:8px;font-size:0.88rem;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;white-space:nowrap;
+}
+.nav-cta:hover{background:#2d8bc4;}
+
+/* HERO */
+.hero{
+  background:linear-gradient(150deg,var(--deep) 0%,#0f3a7a 50%,var(--mid) 100%);
+  padding:5.5rem 2.5rem 5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:3rem;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;bottom:-120px;right:-80px;
+  width:420px;height:420px;border-radius:50%;
+  background:rgba(58,155,213,0.1);pointer-events:none;
+}
+.hero-left{flex:1;min-width:0;color:white;}
+.hero-tagline-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.9);font-size:0.78rem;font-weight:500;
+  padding:5px 14px;border-radius:50px;margin-bottom:1.5rem;letter-spacing:0.03em;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;line-height:1.15;margin-bottom:0.6rem;
+}
+.hero-sub-italic{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.1rem;color:var(--light);margin-bottom:1.2rem;letter-spacing:0.01em;
+}
+.hero p{
+  font-size:1rem;color:rgba(255,255,255,0.78);
+  max-width:460px;margin-bottom:2rem;line-height:1.7;
+}
+.hero-search{
+  background:white;border-radius:12px;padding:8px 8px 8px 16px;
+  display:flex;align-items:center;gap:8px;
+  max-width:500px;box-shadow:0 8px 30px rgba(0,0,0,0.2);margin-bottom:1.25rem;
+}
+.hero-search input{
+  border:none;outline:none;font-size:0.93rem;color:var(--dark);
+  flex:1;font-family:'DM Sans',sans-serif;background:transparent;
+}
+.hero-search input::placeholder{color:#9fb3c8;}
+.search-divider{width:1px;height:22px;background:#dde5ee;flex-shrink:0;}
+.search-select{
+  border:none;outline:none;font-size:0.85rem;color:var(--muted);
+  font-family:'DM Sans',sans-serif;background:transparent;cursor:pointer;padding:0 4px;
+}
+.search-btn{
+  background:var(--deep);color:white;border:none;
+  padding:9px 16px;border-radius:9px;font-size:0.88rem;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+}
+.hero-tags{display:flex;gap:7px;flex-wrap:wrap;}
+.hero-tags span{
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);
+  color:rgba(255,255,255,0.82);font-size:0.78rem;padding:4px 12px;border-radius:50px;cursor:pointer;
+  transition:background 0.2s;
+}
+.hero-tags span:hover{background:rgba(255,255,255,0.2);}
+
+/* LOGO SHOWCASE (right side of hero) */
+.hero-logo-box{
+  flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  border-radius:20px;padding:2.5rem 2rem;
+  min-width:200px;
+}
+.logo-big-circle{
+  width:100px;height:100px;border-radius:50%;
+  background:var(--deep);border:3px solid var(--light);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:32px;font-weight:700;
+  color:white;margin-bottom:0.5rem;
+  box-shadow:0 0 0 6px rgba(58,155,213,0.15);
+  position:relative;
+}
+.logo-big-circle .es-s{color:var(--light);}
+.wave-svg{width:90px;margin:0.3rem 0 0.8rem;}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.6rem;color:white;font-weight:700;line-height:1;}
+.logo-solutions{
+  font-size:0.72rem;letter-spacing:0.22em;color:var(--light);
+  text-transform:uppercase;margin:3px 0;display:flex;align-items:center;gap:6px;
+}
+.logo-solutions::before,.logo-solutions::after{content:'';display:inline-block;height:1px;width:18px;background:var(--light);}
+.logo-dna{font-family:'Playfair Display',serif;font-style:italic;font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:4px;}
+.logo-dna::before,.logo-dna::after{content:'— ';}
+
+/* STATS */
+.stats{
+  background:var(--sky);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat-item{padding:1.6rem 1rem;border-right:1px solid rgba(10,36,99,0.12);text-align:center;}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--deep);font-weight:700;}
+.stat-label{font-size:0.8rem;color:var(--muted);margin-top:2px;font-weight:500;}
+
+/* CATEGORIES */
+.section{padding:4.5rem 2.5rem;}
+.section-header{text-align:center;margin-bottom:2.5rem;}
+.section-tag{
+  display:inline-block;background:var(--sky);color:var(--mid);
+  font-size:0.75rem;font-weight:600;padding:5px 14px;border-radius:50px;
+  margin-bottom:0.65rem;letter-spacing:0.06em;text-transform:uppercase;
+}
+.section-header h2{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--deep);margin-bottom:0.4rem;}
+.section-header p{color:var(--muted);font-size:0.95rem;}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;max-width:880px;margin:0 auto;}
+.cat-card{
+  background:white;border:1px solid var(--border);border-radius:14px;
+  padding:1.3rem 0.9rem;text-align:center;cursor:pointer;transition:all 0.22s;
+}
+.cat-card:hover{border-color:var(--light);transform:translateY(-3px);box-shadow:0 8px 22px rgba(30,95,153,0.1);}
+.cat-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.45rem;margin:0 auto 0.75rem;}
+.cat-card h3{font-size:0.86rem;font-weight:600;color:var(--deep);margin-bottom:2px;}
+.cat-card p{font-size:0.73rem;color:var(--muted);}
+
+/* HOW */
+.how{background:var(--deep);color:white;padding:4.5rem 2.5rem;}
+.how .section-tag{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);}
+.how .section-header h2{color:white;}
+.how .section-header p{color:rgba(255,255,255,0.6);}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:780px;margin:0 auto;}
+.step{text-align:center;}
+.step-num{
+  width:50px;height:50px;border-radius:50%;
+  background:rgba(58,155,213,0.15);border:1.5px solid rgba(58,155,213,0.35);
+  color:var(--light);font-size:1.2rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 0.9rem;font-family:'Playfair Display',serif;
+}
+.step h3{font-size:0.95rem;font-weight:600;margin-bottom:0.45rem;}
+.step p{font-size:0.83rem;color:rgba(255,255,255,0.58);line-height:1.6;}
+
+/* PROVIDER CTA */
+.provider-cta{background:var(--sky);padding:4.5rem 2.5rem;text-align:center;}
+.cta-card{
+  background:white;border-radius:18px;padding:3rem 2rem;
+  max-width:620px;margin:0 auto;
+  border:1px solid rgba(58,155,213,0.2);
+  box-shadow:0 10px 36px rgba(10,36,99,0.07);
+}
+.cta-card h2{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--deep);margin-bottom:0.65rem;}
+.cta-card p{color:var(--muted);margin-bottom:1.75rem;font-size:0.95rem;line-height:1.7;}
+.cta-btn{
+  background:var(--deep);color:white;border:none;
+  padding:12px 28px;border-radius:9px;font-size:0.95rem;font-weight:600;
+  cursor:pointer;margin:0 5px;font-family:'DM Sans',sans-serif;transition:background 0.2s;
+}
+.cta-btn:hover{background:var(--mid);}
+.cta-btn.outline{background:transparent;color:var(--deep);border:1.5px solid var(--deep);}
+.cta-btn.outline:hover{background:var(--sky);}
+
+/* CONTACT */
+.contact{padding:4rem 2.5rem;background:white;}
+.contact-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;}
+.contact-info h2{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--deep);margin-bottom:0.5rem;}
+.contact-info .dna-tag{font-family:'Playfair Display',serif;font-style:italic;font-size:0.88rem;color:var(--light);margin-bottom:1.25rem;}
+.contact-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:0.9rem;}
+.contact-icon{width:36px;height:36px;border-radius:8px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;}
+.contact-row span{font-size:0.8rem;color:var(--muted);}
+.contact-row strong{display:block;font-size:0.88rem;color:var(--dark);font-weight:500;}
+.contact-form{background:var(--deep);border-radius:14px;padding:1.6rem;}
+.contact-form h3{color:white;font-size:0.95rem;font-weight:600;margin-bottom:0.9rem;}
+.cf-input{
+  width:100%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+  border-radius:8px;padding:9px 11px;color:white;font-family:'DM Sans',sans-serif;
+  font-size:0.86rem;margin-bottom:9px;outline:none;
+}
+.cf-input::placeholder{color:rgba(255,255,255,0.4);}
+textarea.cf-input{resize:none;height:78px;}
+.cf-btn{
+  width:100%;background:var(--light);color:white;border:none;
+  border-radius:8px;padding:10px;font-size:0.9rem;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+}
+
+/* FOOTER */
+footer{
+  background:var(--dark);color:rgba(255,255,255,0.55);
+  text-align:center;padding:1.6rem 2.5rem;font-size:0.8rem;
+}
+footer strong{color:white;}
+.footer-wave{color:var(--light);font-size:1rem;display:block;margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-nav">
+    <div class="logo-circle">E<span>s</span></div>
+    <div class="logo-words">
+      <div class="brand">Eli's Solutions</div>
+      <div class="tagline-nav">Reliability is our DNA</div>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#">Find Services</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">How It Works</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Register as Provider</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tagline-pill">🇬🇭 Serving All 16 Regions of Ghana</div>
+    <h1>Find Trusted Service Providers Across Ghana</h1>
+    <div class="hero-sub-italic">— Reliability is our DNA —</div>
+    <p>Connect with verified professionals in your area — from plumbers and cleaners to tutors and drivers. Fast, reliable, and right at your fingertips.</p>
+    <div class="hero-search">
+      <input type="text" placeholder="What service are you looking for?"/>
+      <div class="search-divider"></div>
+      <select class="search-select">
+        <option>All Ghana</option>
+        <option>Greater Accra</option>
+        <option>Ashanti</option>
+        <option>Northern</option>
+        <option>Western</option>
+        <option>Central</option>
+        <option>Eastern</option>
+        <option>Volta</option>
+      </select>
+      <button class="search-btn">🔍 Search</button>
+    </div>
+    <div class="hero-tags">
+      <span>Plumbers</span>
+      <span>Electricians</span>
+      <span>Cleaners</span>
+      <span>Tutors</span>
+      <span>Drivers</span>
+      <span>Tailors</span>
+      <span>Photographers</span>
+      <span>Caterers</span>
+    </div>
+  </div>
+
+  <!-- LOGO SHOWCASE -->
+  <div class="hero-logo-box">
+    <div class="logo-big-circle">E<span class="es-s">s</span></div>
+    <svg class="wave-svg" viewBox="0 0 90 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 9 C15 0, 30 18, 45 9 C60 0, 75 18, 90 9" stroke="#3a9bd5" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M0 14 C15 5, 30 23, 45 14 C60 5, 75 23, 90 14" stroke="rgba(58,155,213,0.35)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="logo-name">Eli's</div>
+    <div class="logo-solutions">Solutions</div>
+    <div class="logo-dna">Reliability is our DNA</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Service Providers</div></div>
+  <div class="stat-item"><div class="stat-num">16</div><div class="stat-label">Regions Covered</div></div>
+  <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Service Categories</div></div>
+  <div class="stat-item"><div class="stat-num">2,000+</div><div class="stat-label">Happy Customers</div></div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-tag">Browse by Category</div>
+    <h2>Every Service You Need</h2>
+    <p>From home repairs to professional services — we've got you covered nationwide.</p>
+  </div>
+  <div class="cats">
+    <div class="cat-card"><div class="cat-icon" style="background:#d0eaf8;">🔧</div><h3>Home Repairs</h3><p>Plumbing, electrical, roofing</p></div>
+    <div class="cat-card"><div class="cat-icon" style="background:#e0f0e8;">🧹</div><h3>Cleaning</h3><p>Home, office, deep clean</p></div>
+    <div class="cat-card"><div class="cat-icon" style="background:#fef3d0;">📚</div><h3>Tutoring</h3><p>All subjects, all ages</p></div>
+    <div class="cat-card"><div class="cat-icon" style="background:#ede8fb;">🚗</div><h3>Drivers</h3><p>Personal, logistics, delivery</p></div>
+    <div class="cat-card"><div class="cat-icon" style="background:#fde8e8;">✂️</div><h3>Tailoring</h3><p>Fashion, alterations, design</p></div>
+    <div class="cat-card"><div class="cat-icon" style="background:#d0eaf8;">📸</div><h3>Photography</h3><p>Events, portraits, content</p></div>
+    <div class="cat-card"><div class="cat-icon" style="background:#e0f0e8;">💻</div><h3>IT Services</h3><p>Repairs, networking, support</p></div>
+    <div class="cat-card"><div class="cat-icon" style="background:#fef3d0;">🍽️</div><h3>Catering</h3><p>Events, daily meals, delivery</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-header">
+    <div class="section-tag">Simple Process</div>
+    <h2>How It Works</h2>
+    <p>Get connected with the right provider in three easy steps.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Search a Service</h3>
+      <p>Tell us what you need and where in Ghana you are located.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Choose a Provider</h3>
+      <p>Browse verified profiles, ratings, and contact details.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Get It Done</h3>
+      <p>Reach out directly and get your service completed with confidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROVIDER CTA -->
+<section class="provider-cta">
+  <div class="cta-card">
+    <h2>Are You a Service Provider?</h2>
+    <p>Join hundreds of professionals already growing their business on Eli's Solutions. Register today and start connecting with customers across all 16 regions of Ghana — for free.</p>
+    <button class="cta-btn">Register as a Provider</button>
+    <button class="cta-btn outline">Learn More</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p class="dna-tag">— Reliability is our DNA —</p>
+      <div class="contact-row">
+        <div class="contact-icon">📧</div>
+        <div><span>Email</span><strong>elis.solution@gmail.com</strong></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📞</div>
+        <div><span>Phone / WhatsApp</span><strong>+233 200 197 060</strong></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📍</div>
+        <div><span>Based in</span><strong>Accra, Ghana</strong><span>Serving all 16 regions nationwide</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send us a message</h3>
+      <input class="cf-input" type="text" placeholder="Your name"/>
+      <input class="cf-input" type="text" placeholder="Email or phone number"/>
+      <input class="cf-input" type="text" placeholder="Service you need"/>
+      <textarea class="cf-input" placeholder="How can we help you?"></textarea>
+      <button class="cf-btn">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-wave">〰️</div>
+  <strong>Eli's Solutions</strong> &nbsp;·&nbsp; Accra, Ghana &nbsp;·&nbsp; elis.solution@gmail.com &nbsp;·&nbsp; +233 200 197 060<br/>
+  <span style="margin-top:5px;display:block;font-style:italic;">— Reliability is our DNA —</span>
+  <span style="margin-top:4px;display:block;">© 2025 Eli's Solutions. All rights reserved.</span>
+</footer>
+
+</body>
+</html>
